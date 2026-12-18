@@ -16,7 +16,7 @@ class NexusClient:
     api: dict
 
     def __init__(
-        self, instance: str, client_id: str, client_secret: str, timeout: float = 30.0
+        self, instance: str, client_id: str, client_secret: str, timeout: float = 30.0, environment: str = "nexus"
     ):
         """
         Initialize the NexusClient with an instance name and client credentials.
@@ -30,9 +30,9 @@ class NexusClient:
             raise ValueError("Instance name must be provided.")
 
         # Construct the token and base URLs dynamically - note only works on production instances
-        self.token_url = f"https://iam.nexus.kmd.dk/authx/realms/{instance}/protocol/openid-connect/token"
+        self.token_url = f"https://iam.{environment}.kmd.dk/authx/realms/{instance}/protocol/openid-connect/token"
         self.base_url = (
-            f"https://{instance}.nexus.kmd.dk/api/core/mobile/{instance}/v2/"
+            f"https://{instance}.{environment}.kmd.dk/api/core/mobile/{instance}/v2/"
         )
 
         # Set up logging

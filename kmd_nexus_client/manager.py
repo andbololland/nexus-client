@@ -35,7 +35,7 @@ class NexusClientManager:
     """
 
     def __init__(
-        self, instance: str, client_id: str, client_secret: str, timeout: float = 30.0
+        self, instance: str, client_id: str, client_secret: str, timeout: float = 30.0, environment: str = "nexus"
     ):
         """
         Initialize the NexusClientManager.
@@ -49,6 +49,7 @@ class NexusClientManager:
         self._instance = instance
         self._client_id = client_id
         self._client_secret = client_secret
+        self._environment = environment
 
         # Store configuration for lazy loading
         self._config = {"timeout": timeout}
@@ -76,6 +77,7 @@ class NexusClientManager:
                 instance=self._instance,
                 client_id=self._client_id,
                 client_secret=self._client_secret,
+                environment=self._environment,
                 **self._config,
             )
         return self._nexus_client
